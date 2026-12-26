@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tech Hunger provides Local SEO, On-Page SEO, Off-Page SEO, Technical SEO and keyword research to help businesses improve search visibility.">
+  <meta name="theme-color" content="#071426">
+  <title>Tech Hunger | SEO &amp; Digital Growth</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232679ff'/%3E%3Ctext x='32' y='42' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ETH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #071426;
+      --blue: #2679ff;
+      --cyan: #36c5f0;
+      --white: #fff;
+      --light: #f4f7fc;
+      --text: #526176;
+      --border: #e5eaf2;
+      --heading-font: "Manrope", sans-serif;
+      --body-font: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--navy);
+      font-family: var(--body-font);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; }
+    .container { width: min(88%, 1200px); margin-inline: auto; }
+    section { padding: 88px 0; }
+    .section-tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 7px 16px;
+      border-radius: 30px;
+      background: #eaf2ff;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .section-heading { max-width: 700px; margin: 0 auto 48px; text-align: center; }
+    .section-heading h2, .about-content h2, .local-content h2, .contact-info h2, .cta h2 {
+      margin: 0 0 15px;
+      font-family: var(--heading-font);
+      font-size: clamp(30px, 4vw, 39px);
+      line-height: 1.25;
+    }
+    .section-heading p, .service-card p { color: var(--text); }
+    .section-heading p { margin: 0; }
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border: 1px solid var(--blue);
+      border-radius: 7px;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); background: #0e5fd8; }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #8bdcff;
+      outline-offset: 3px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(7,20,38,.98);
+    }
+    .navbar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; color: white; font-family: var(--heading-font); font-size: 20px; font-weight: 800; }
+    .logo-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: white;
+      font-size: 15px;
+      letter-spacing: -.04em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: #d5dfed; font-size: 14px; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-links .nav-btn { padding: 10px 18px; border-radius: 7px; background: var(--blue); color: white; }
+    .menu-btn { display: none; border: 0; background: transparent; color: white; font-size: 26px; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      min-height: 630px;
+      align-items: center;
+      background: linear-gradient(90deg,rgba(5,17,35,.96),rgba(5,17,35,.63)),url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1900&q=85") center/cover;
+      color: white;
+    }
+    .hero-content { max-width: 730px; padding-block: 72px; }
+    .hero-tag {
+      display: inline-block;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      border: 1px solid rgba(54,197,240,.3);
+      border-radius: 30px;
+      background: rgba(54,197,240,.12);
+      color: #8bdcff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .hero h1 { margin: 0 0 22px; font-family: var(--heading-font); font-size: clamp(42px, 6vw, 66px); line-height: 1.12; }
+    .hero h1 span { color: var(--cyan); }
+    .hero p { max-width: 610px; margin: 0 0 30px; color: #d1dbea; font-size: 18px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-outline { border-color: rgba(255,255,255,.5); background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+    .slider-dots { display: flex; gap: 9px; margin-top: 34px; }
+    .slider-dots button { width: 25px; height: 5px; padding: 0; border: 0; border-radius: 5px; background: #718096; cursor: pointer; }
+    .slider-dots button[aria-current="true"] { width: 45px; background: var(--cyan); }
+
+    /* Highlights and services */
+    .intro { padding: 30px 0; background: var(--light); }
+    .intro-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 25px; text-align: center; }
+    .intro-item h2 { margin: 0; color: var(--blue); font-size: 19px; }
+    .intro-item p { margin: 3px 0 0; color: var(--text); font-size: 14px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .service-card {
+      padding: 30px 27px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: white;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: #9bc4ff; box-shadow: 0 15px 35px rgba(24,77,145,.09); }
+    .service-icon { display: grid; width: 52px; height: 52px; margin-bottom: 19px; place-items: center; border-radius: 12px; background: #eaf2ff; color: var(--blue); font-size: 24px; }
+    .service-card h3 { margin: 0 0 9px; font-family: var(--heading-font); font-size: 19px; }
+    .service-card p { margin: 0 0 14px; font-size: 14px; }
+    .service-card a { color: var(--blue); font-size: 14px; font-weight: 700; }
+
+    /* About and local SEO */
+    .about { background: var(--navy); color: white; }
+    .about-grid, .local-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .about-visual {
+      position: relative;
+      min-height: 390px;
+      border-radius: 16px;
+      background: url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85") center/cover;
+    }
+    .about-label { position: absolute; right: 24px; bottom: 24px; left: 24px; padding: 18px; border-radius: 10px; background: rgba(7,20,38,.92); }
+    .about-label strong { color: var(--cyan); font-size: 20px; }
+    .about-label p { margin: 0; color: #d1dbea; }
+    .about-content h2, .local-content h2 { margin-bottom: 18px; }
+    .about-content p { margin: 0 0 15px; color: #c2ccda; }
+    .about-points { margin: 22px 0 26px; padding: 0; list-style: none; }
+    .about-points li { margin-bottom: 9px; color: #e1e8f1; }
+    .about-points li::before { margin-right: 11px; color: var(--cyan); content: "✓"; }
+    .local-seo { background: var(--light); }
+    .local-content p { margin: 0 0 16px; color: var(--text); }
+    .local-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 26px; }
+    .local-list div { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: white; font-size: 13px; font-weight: 700; }
+    .local-list span { margin-right: 5px; color: var(--blue); }
+    .local-image { min-height: 430px; border-radius: 15px; background: url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85") center/cover; }
+
+    /* Reasons and process */
+    .why-grid, .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .why-card { padding: 26px 18px; border-radius: 12px; background: var(--light); text-align: center; }
+    .why-card .number { color: var(--blue); font-size: 31px; font-weight: 800; }
+    .why-card h3 { margin: 8px 0; font-size: 16px; }
+    .why-card p, .process-card p { margin: 0; color: var(--text); font-size: 13px; }
+    .process { background: #edf4ff; }
+    .process-card { padding: 26px 22px; border: 1px solid var(--border); border-radius: 12px; background: white; }
+    .process-card span { color: var(--blue); font-size: 27px; font-weight: 800; }
+    .process-card h3 { margin: 10px 0 8px; font-size: 16px; }
+
+    /* FAQ */
+    .faq-container { max-width: 850px; margin: auto; }
+    .faq-item { overflow: hidden; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 10px; }
+    .faq-item h3 { margin: 0; }
+    .faq-question { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 18px 21px; border: 0; background: white; color: var(--navy); text-align: left; font-weight: 700; cursor: pointer; }
+    .faq-question span { color: var(--blue); font-size: 22px; transition: transform .2s; }
+    .faq-question[aria-expanded="true"] span { transform: rotate(45deg); }
+    .faq-answer { padding: 0 21px 19px; color: var(--text); font-size: 14px; }
+    .faq-answer[hidden] { display: none; }
+
+    /* Call to action and contact */
+    .cta { background: linear-gradient(120deg,#0b2c59,#1268c9); color: white; text-align: center; }
+    .cta h2 { margin-bottom: 12px; }
+    .cta p { max-width: 650px; margin: 0 auto 25px; color: #d9e8ff; }
+    .cta .btn { border-color: white; background: white; color: var(--blue); }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; }
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info > p { margin: 0 0 22px; color: var(--text); }
+    .contact-detail { padding: 13px 0; border-bottom: 1px solid var(--border); }
+    .contact-detail strong { display: block; }
+    .contact-detail span { color: var(--text); }
+    .contact-form { padding: 29px; border: 1px solid var(--border); border-radius: 13px; box-shadow: 0 10px 35px rgba(0,0,0,.05); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact-form label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+    .contact-form input, .contact-form textarea, .contact-form select {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 12px;
+      border: 1px solid #dce3ec;
+      border-radius: 7px;
+      background: white;
+      color: var(--navy);
+    }
+    .contact-form textarea { min-height: 115px; resize: vertical; }
+    .contact-form .btn { width: 100%; }
+    .form-note { margin: 12px 0 0; color: var(--text); font-size: 12px; }
+    .form-status { margin: 12px 0 0; color: #125a28; font-size: 14px; }
+
+    /* Footer */
+    footer { padding: 52px 0 18px; background: #061222; color: white; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; padding-bottom: 35px; }
+    .footer-about p { max-width: 360px; margin: 12px 0 0; color: #aab8ca; font-size: 14px; }
+    .footer-column h2 { margin: 0 0 13px; font-size: 17px; }
+    .footer-column a { display: block; margin-bottom: 8px; color: #aab8ca; font-size: 14px; }
+    .footer-column a:hover { color: var(--cyan); }
+    .copyright { padding-top: 17px; border-top: 1px solid rgba(255,255,255,.1); color: #91a0b3; text-align: center; font-size: 13px; }
+
+    @media (max-width: 950px) {
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .why-grid, .process-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 700px) {
+      .container { width: 90%; }
+      section { padding: 66px 0; }
+      .menu-btn { display: block; }
+      .navbar { min-height: 70px; flex-wrap: wrap; }
+      .nav-links { display: none; width: 100%; align-items: stretch; flex-direction: column; gap: 14px; padding: 10px 0 20px; }
+      .nav-links.show { display: flex; }
+      .nav-links a { padding: 4px 0; }
+      .nav-links .nav-btn { align-self: flex-start; padding: 9px 15px; }
+      .hero { min-height: 570px; }
+      .hero-content { padding-block: 58px; }
+      .hero p { font-size: 16px; }
+      .intro-grid, .services-grid, .about-grid, .local-grid, .why-grid, .process-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .about-visual, .local-image { min-height: 290px; }
+      .local-list { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-grid { gap: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="logo" href="#home" aria-label="Tech Hunger home">
+        <span class="logo-mark" aria-hidden="true">TH</span><span>Tech Hunger</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a>
+        <a href="#local-seo">Local SEO</a><a href="#faq">FAQs</a><a class="nav-btn" href="#contact">Get In Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Introduction">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tag">SEO STRATEGIES FOR BUSINESS GROWTH</div>
+          <h1 id="heroTitle">Get Found Online. <span>Grow Your Business.</span></h1>
+          <p id="heroText">Tech Hunger helps businesses improve their search visibility, reach the right audience and build a stronger digital presence through strategic SEO solutions.</p>
+          <div class="hero-buttons">
+            <a class="btn" href="#contact">Let's Grow Together →</a>
+            <a class="btn btn-outline" href="#services">Explore Our Services</a>
+          </div>
+          <div class="slider-dots" role="group" aria-label="Choose hero slide">
+            <button type="button" aria-label="Show slide 1" aria-current="true"></button>
+            <button type="button" aria-label="Show slide 2" aria-current="false"></button>
+            <button type="button" aria-label="Show slide 3" aria-current="false"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="intro">
+      <div class="container intro-grid">
+        <div class="intro-item"><h2>Strategic SEO</h2><p>Focused search engine optimization</p></div>
+        <div class="intro-item"><h2>Local Visibility</h2><p>Reach customers in your target areas</p></div>
+        <div class="intro-item"><h2>Organic Growth</h2><p>Build a stronger online presence</p></div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading"><div class="section-tag">OUR SERVICES</div><h2>Complete SEO Solutions for Your Business</h2><p>We focus on improving website visibility, search performance and your online presence.</p></div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-icon" aria-hidden="true">⌖</div><h3>Local SEO</h3><p>Improve visibility in local search results and connect with customers searching for services in your area.</p><a href="#local-seo">Explore Local SEO →</a></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">⌕</div><h3>On-Page SEO</h3><p>Optimize website content, page titles, meta descriptions, headings, images and internal links.</p><a href="#contact">Learn More →</a></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">↗</div><h3>Off-Page SEO</h3><p>Strengthen your website's authority through relevant link building and quality off-page SEO activities.</p><a href="#contact">Learn More →</a></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">⚙</div><h3>Technical SEO</h3><p>Identify issues related to indexing, crawling, website structure and page performance.</p><a href="#contact">Learn More →</a></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">⌗</div><h3>Keyword Research</h3><p>Discover relevant keywords based on search intent, competition and business objectives.</p><a href="#contact">Learn More →</a></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">▤</div><h3>Competitor Analysis</h3><p>Study competitor websites, keyword opportunities and SEO strategies to identify improvements.</p><a href="#contact">Learn More →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-visual" role="img" aria-label="Team collaborating around a table">
+          <div class="about-label"><strong>Tech Hunger</strong><p>Helping businesses build a stronger digital presence.</p></div>
+        </div>
+        <div class="about-content">
+          <div class="section-tag">ABOUT TECH HUNGER</div>
+          <h2>Your Partner in Smarter SEO and Online Growth</h2>
+          <p>Tech Hunger is an SEO-focused digital agency that helps businesses improve their online visibility through practical and strategic search engine optimization.</p>
+          <p>We believe a strong online presence starts with understanding your business, your audience and how people search for your services.</p>
+          <ul class="about-points"><li>Business-focused SEO strategies</li><li>On-page and off-page optimization</li><li>Local search visibility improvements</li><li>Keyword and competitor research</li><li>Continuous SEO monitoring and improvement</li></ul>
+          <a class="btn" href="#contact">Work With Us →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="local-seo" id="local-seo">
+      <div class="container local-grid">
+        <div class="local-content">
+          <div class="section-tag">LOCAL SEO SERVICES</div>
+          <h2>Help Local Customers Find Your Business on Google</h2>
+          <p>Local SEO helps businesses appear when nearby customers search for relevant products and services. It is especially useful for businesses serving a particular city, area or region.</p>
+          <p>Tech Hunger focuses on improving your local search presence through relevant optimization, accurate business information and a well-planned local SEO strategy.</p>
+          <div class="local-list">
+            <div><span>✓</span>Google Business Profile</div><div><span>✓</span>Local Keyword Research</div>
+            <div><span>✓</span>Local Citations</div><div><span>✓</span>NAP Consistency</div>
+            <div><span>✓</span>Local Link Building</div><div><span>✓</span>Review Management Guidance</div>
+            <div><span>✓</span>Location Page Optimization</div><div><span>✓</span>Competitor Analysis</div>
+          </div>
+          <a class="btn" href="#contact">Improve Local Visibility →</a>
+        </div>
+        <div class="local-image" role="img" aria-label="Customer making a purchase at a local business"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading"><div class="section-tag">WHY TECH HUNGER</div><h2>Why Choose Tech Hunger for SEO?</h2><p>We focus on clear strategies, relevant optimization and long-term search visibility.</p></div>
+        <div class="why-grid">
+          <article class="why-card"><div class="number">01</div><h3>Customized Strategy</h3><p>SEO planning based on your website, business and target audience.</p></article>
+          <article class="why-card"><div class="number">02</div><h3>Clear Communication</h3><p>Understand the SEO work being carried out on your website.</p></article>
+          <article class="why-card"><div class="number">03</div><h3>Quality Focus</h3><p>Prioritize relevant content, useful links and sound optimization.</p></article>
+          <article class="why-card"><div class="number">04</div><h3>Growth Mindset</h3><p>Monitor performance and look for opportunities to improve.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <div class="section-heading"><div class="section-tag">OUR PROCESS</div><h2>How We Work on Your SEO</h2><p>A structured process helps us understand your website and plan the right optimization work.</p></div>
+        <div class="process-grid">
+          <article class="process-card"><span>01</span><h3>Website Analysis</h3><p>Review your website and identify existing SEO issues and opportunities.</p></article>
+          <article class="process-card"><span>02</span><h3>Research &amp; Planning</h3><p>Research keywords, competitors and your target audience.</p></article>
+          <article class="process-card"><span>03</span><h3>SEO Optimization</h3><p>Implement relevant on-page, off-page and technical improvements.</p></article>
+          <article class="process-card"><span>04</span><h3>Review &amp; Improve</h3><p>Monitor performance and identify further opportunities for improvement.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-heading"><div class="section-tag">FREQUENTLY ASKED QUESTIONS</div><h2>Everything You Need to Know About SEO</h2><p>Find answers about Tech Hunger, SEO services and local search optimization.</p></div>
+        <div class="faq-container">
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-1" type="button" aria-expanded="true" aria-controls="faq-answer-1">What is Tech Hunger? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">Tech Hunger is an SEO-focused digital agency that helps businesses improve their online presence through search engine optimization. Our services include Local SEO, On-Page SEO, Off-Page SEO, Technical SEO, keyword research and competitor analysis.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-2" type="button" aria-expanded="false" aria-controls="faq-answer-2">What is SEO and why is it important? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" hidden>SEO stands for Search Engine Optimization. It is the process of improving a website so search engines can better understand its content and users can find relevant pages through organic search. SEO can help businesses increase visibility and attract relevant visitors.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-3" type="button" aria-expanded="false" aria-controls="faq-answer-3">What is Local SEO? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" hidden>Local SEO improves a business's online presence for location-based searches. It helps relevant businesses become more visible when nearby customers search for products and services.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-4" type="button" aria-expanded="false" aria-controls="faq-answer-4">What is Google Business Profile? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" hidden>Google Business Profile is a free Google tool that allows eligible businesses to manage their information on Google Search and Maps. It can display business details, opening hours, photos, services and reviews.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-5" type="button" aria-expanded="false" aria-controls="faq-answer-5">What is On-Page SEO? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" hidden>On-Page SEO focuses on optimizing individual website pages. It includes title tags, meta descriptions, headings, content quality, image optimization, URLs and internal linking.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-6" type="button" aria-expanded="false" aria-controls="faq-answer-6">What is Off-Page SEO? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" hidden>Off-Page SEO includes activities outside your website that can help build its authority and reputation. Link building, relevant business mentions and digital PR are examples of off-page SEO.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-7" type="button" aria-expanded="false" aria-controls="faq-answer-7">How long does SEO take to show results? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7" hidden>SEO is a long-term process. Results depend on your website's current condition, competition, industry and the work being completed. Meaningful organic growth often takes several months. No agency can honestly guarantee a specific ranking or timeline.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-8" type="button" aria-expanded="false" aria-controls="faq-answer-8">Why is keyword research important? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8" hidden>Keyword research identifies the words and phrases people use when searching online. It helps businesses understand search intent and create relevant website content.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-9" type="button" aria-expanded="false" aria-controls="faq-answer-9">What are backlinks and why do they matter? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-9" role="region" aria-labelledby="faq-question-9" hidden>Backlinks are links from other websites pointing to your website. Relevant and trustworthy backlinks can contribute to your website's authority and search performance. Quality and relevance matter more than simply collecting a large number of backlinks.</div></div>
+          <div class="faq-item"><h3><button class="faq-question" id="faq-question-10" type="button" aria-expanded="false" aria-controls="faq-answer-10">Does Tech Hunger provide Local SEO services? <span aria-hidden="true">+</span></button></h3><div class="faq-answer" id="faq-answer-10" role="region" aria-labelledby="faq-question-10" hidden>Yes. Tech Hunger offers Local SEO-focused services such as Google Business Profile optimization, local keyword research, citation consistency, location page optimization and competitor analysis.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container"><h2>Ready to Improve Your Online Visibility?</h2><p>Let's discuss your business goals and build an SEO strategy that supports your online growth.</p><a class="btn" href="#contact">Start Your SEO Journey →</a></div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="section-tag">GET IN TOUCH</div>
+          <h2>Let's Talk About Your SEO Goals</h2>
+          <p>Have questions about SEO or want to improve your website's search visibility? Send us a message and tell us about your business.</p>
+          <div class="contact-detail"><strong>Agency</strong><span>Tech Hunger</span></div>
+          <div class="contact-detail"><strong>Services</strong><span>Local SEO, On-Page SEO, Off-Page SEO &amp; Technical SEO</span></div>
+          <div class="contact-detail"><strong>Email</strong><span id="contactEmailDisplay">Add your business email in index.html</span></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div><label for="name">Your Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required></div>
+            <div><label for="email">Email Address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required></div>
+          </div>
+          <label for="service">Select a Service</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a service</option><option>Local SEO</option><option>On-Page SEO</option><option>Off-Page SEO</option><option>Technical SEO</option><option>Keyword Research</option><option>Competitor Analysis</option>
+          </select>
+          <label for="message">Your Message</label><textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+          <button class="btn" type="submit">Send Your Message →</button>
+          <p class="form-note" id="formNote">Set CONTACT_EMAIL in the script below to receive inquiries. The form opens a pre-filled email in the visitor's mail app.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about"><a class="logo" href="#home"><span class="logo-mark" aria-hidden="true">TH</span><span>Tech Hunger</span></a><p>Helping businesses improve search visibility and build a stronger online presence through strategic SEO solutions.</p></div>
+        <div class="footer-column"><h2>Quick Links</h2><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
+        <div class="footer-column"><h2>SEO Services</h2><a href="#local-seo">Local SEO</a><a href="#services">On-Page SEO</a><a href="#services">Off-Page SEO</a><a href="#services">Technical SEO</a><a href="#services">Keyword Research</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Tech Hunger. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const slides = [
+      {
+        title: 'Get Found Online. <span>Grow Your Business.</span>',
+        text: 'Tech Hunger helps businesses improve their search visibility, reach the right audience and build a stronger digital presence through strategic SEO solutions.',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1900&q=85'
+      },
+      {
+        title: 'Build a Stronger <span>Online Presence.</span>',
+        text: 'Improve your website with effective keyword research, on-page optimization and quality SEO strategies.',
+        image: 'https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1900&q=85'
+      },
+      {
+        title: 'Reach More Customers With <span>Local SEO.</span>',
+        text: 'Make it easier for potential customers to discover your business through relevant local search optimization.',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1900&q=85'
+      }
+    ];
+    const hero = document.querySelector('.hero');
+    const dots = [...document.querySelectorAll('.slider-dots button')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentSlide = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      const slide = slides[currentSlide];
+      document.getElementById('heroTitle').innerHTML = slide.title;
+      document.getElementById('heroText').textContent = slide.text;
+      hero.style.backgroundImage = `linear-gradient(90deg,rgba(5,17,35,.96),rgba(5,17,35,.63)),url("${slide.image}")`;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === currentSlide)));
+    }
+    function startSlideTimer() {
+      window.clearInterval(slideTimer);
+      if (!reducedMotion.matches) slideTimer = window.setInterval(() => showSlide(currentSlide + 1), 5000);
+    }
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      showSlide(index);
+      startSlideTimer();
+    }));
+    startSlideTimer();
+    reducedMotion.addEventListener?.('change', startSlideTimer);
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Open navigation');
+      menuBtn.textContent = '☰';
+    }));
+
+    document.querySelectorAll('.faq-question').forEach(button => button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-question').forEach(question => {
+        question.setAttribute('aria-expanded', 'false');
+        document.getElementById(question.getAttribute('aria-controls')).hidden = true;
+      });
+      if (!isOpen) {
+        button.setAttribute('aria-expanded', 'true');
+        document.getElementById(button.getAttribute('aria-controls')).hidden = false;
+      }
+    }));
+
+    // Replace this with your real business email address before publishing.
+    const CONTACT_EMAIL = '';
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (!CONTACT_EMAIL) {
+        status.textContent = 'The contact form is not configured yet. Please add your business email to CONTACT_EMAIL in index.html.';
+        return;
+      }
+      const form = new FormData(event.currentTarget);
+      const subject = encodeURIComponent(`New SEO inquiry - ${form.get('service')}`);
+      const body = encodeURIComponent(
+        `Name: ${form.get('name')}\nEmail: ${form.get('email')}\nService: ${form.get('service')}\nMessage: ${form.get('message')}`
+      );
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
