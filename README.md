@@ -9,6 +9,7 @@ Open `index.html` in a browser, or serve the repository root with any static fil
 ## Before publishing
 
 - The contact form uses `techhunger26@gmail.com`. Update `CONTACT_EMAIL` in `index.html` if the receiving address changes.
+- The official Tech Hunger logo is stored at `assets/tech-hunger-logo.jpg`.
 - Replace the text-based `TH` logo mark with the official logo if available.
 - Review the service descriptions, imagery, and agency details for accuracy.
 

@@ -6,7 +6,7 @@
   <meta name="description" content="Tech Hunger provides Local SEO, On-Page SEO, Off-Page SEO, Technical SEO and keyword research to help businesses improve search visibility.">
   <meta name="theme-color" content="#071426">
   <title>Tech Hunger | SEO &amp; Digital Growth</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232679ff'/%3E%3Ctext x='32' y='42' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ETH%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="assets/tech-hunger-logo.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -89,15 +89,11 @@
     .navbar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; }
     .logo { display: inline-flex; align-items: center; gap: 10px; color: white; font-family: var(--heading-font); font-size: 20px; font-weight: 800; }
     .logo-mark {
-      display: grid;
       width: 42px;
       height: 42px;
-      place-items: center;
+      object-fit: contain;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: white;
-      font-size: 15px;
-      letter-spacing: -.04em;
+      background: white;
     }
     .nav-links { display: flex; align-items: center; gap: 26px; }
     .nav-links a { color: #d5dfed; font-size: 14px; font-weight: 600; transition: color .2s; }
@@ -267,7 +263,7 @@
   <header class="site-header">
     <div class="container navbar">
       <a class="logo" href="#home" aria-label="Tech Hunger home">
-        <span class="logo-mark" aria-hidden="true">TH</span><span>Tech Hunger</span>
+        <img class="logo-mark" src="assets/tech-hunger-logo.jpg" alt="" width="42" height="42"><span>Tech Hunger</span>
       </a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
@@ -431,7 +427,7 @@
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-about"><a class="logo" href="#home"><span class="logo-mark" aria-hidden="true">TH</span><span>Tech Hunger</span></a><p>Helping businesses improve search visibility and build a stronger online presence through strategic SEO solutions.</p></div>
+        <div class="footer-about"><a class="logo" href="#home"><img class="logo-mark" src="assets/tech-hunger-logo.jpg" alt="" width="42" height="42"><span>Tech Hunger</span></a><p>Helping businesses improve search visibility and build a stronger online presence through strategic SEO solutions.</p></div>
         <div class="footer-column"><h2>Quick Links</h2><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
         <div class="footer-column"><h2>SEO Services</h2><a href="#local-seo">Local SEO</a><a href="#services">On-Page SEO</a><a href="#services">Off-Page SEO</a><a href="#services">Technical SEO</a><a href="#services">Keyword Research</a></div>
       </div>
