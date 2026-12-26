@@ -8,7 +8,7 @@ Open `index.html` in a browser, or serve the repository root with any static fil
 
 ## Before publishing
 
-- In `index.html`, replace the empty `CONTACT_EMAIL` value with the business email that should receive inquiries. Until configured, the form displays a message instead of sending visitors to an invalid address.
+- The contact form uses `techhunger26@gmail.com`. Update `CONTACT_EMAIL` in `index.html` if the receiving address changes.
 - Replace the text-based `TH` logo mark with the official logo if available.
 - Review the service descriptions, imagery, and agency details for accuracy.
 
